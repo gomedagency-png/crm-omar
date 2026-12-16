@@ -22,7 +22,7 @@ button,input,select,textarea{ font:inherit; color:inherit; }
   --line:rgba(35,38,28,.14); --line-strong:rgba(35,38,28,.30);
   --brass:#9c7a2e; --brass-ink:#ffffff; --good:#4a7a52;
   --alert:#9a3b1f; --alert-bg:rgba(154,59,31,.09); --alert-line:rgba(154,59,31,.32);
-  --sede-res:#2b6f3a; --sede-cor:#a5762a;
+  --sede-res:#2b6f3a; --sede-cor:#a5762a; --sede-bar:#2f6b99;
   --grid:rgba(35,38,28,.10);
   --shadow:0 1px 2px rgba(35,38,28,.06), 0 8px 24px -12px rgba(35,38,28,.18);
   --radius:14px; --radius-sm:9px;
@@ -38,7 +38,7 @@ button,input,select,textarea{ font:inherit; color:inherit; }
     --line:rgba(238,236,224,.14); --line-strong:rgba(238,236,224,.30);
     --brass:#c9a24e; --brass-ink:#211a08; --good:#7cbf85;
     --alert:#e09b7a; --alert-bg:rgba(224,155,122,.12); --alert-line:rgba(224,155,122,.34);
-    --sede-res:#2b7a42; --sede-cor:#b98a38;
+    --sede-res:#2b7a42; --sede-cor:#b98a38; --sede-bar:#5a9bcb;
     --grid:rgba(238,236,224,.11);
     --shadow:0 1px 2px rgba(0,0,0,.34), 0 8px 24px -12px rgba(0,0,0,.55);
   }
@@ -50,7 +50,7 @@ button,input,select,textarea{ font:inherit; color:inherit; }
   --line:rgba(238,236,224,.14); --line-strong:rgba(238,236,224,.30);
   --brass:#c9a24e; --brass-ink:#211a08; --good:#7cbf85;
   --alert:#e09b7a; --alert-bg:rgba(224,155,122,.12); --alert-line:rgba(224,155,122,.34);
-  --sede-res:#2b7a42; --sede-cor:#b98a38;
+  --sede-res:#2b7a42; --sede-cor:#b98a38; --sede-bar:#5a9bcb;
   --grid:rgba(238,236,224,.11);
   --shadow:0 1px 2px rgba(0,0,0,.34), 0 8px 24px -12px rgba(0,0,0,.55);
 }
@@ -107,7 +107,7 @@ h1{ font-family:var(--f-display); font-size:25px; font-weight:600; letter-spacin
 .search{ font-size:13.5px; padding:8px 12px; min-width:min(280px,100%);
   background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius-sm); color:var(--ink); }
 .search::placeholder{ color:var(--ink-faint); }
-.chips{ display:flex; gap:6px; }
+.chips{ display:flex; gap:6px; flex-wrap:wrap; }
 .chip{ font-size:12.5px; padding:6px 11px; cursor:pointer; border-radius:20px;
   background:transparent; border:1px solid var(--line); color:var(--ink-muted); display:flex; align-items:center; gap:6px; }
 .chip:hover{ border-color:var(--line-strong); color:var(--ink); }
@@ -115,18 +115,26 @@ h1{ font-family:var(--f-display); font-size:25px; font-weight:600; letter-spacin
 .swatch{ width:9px; height:9px; border-radius:3px; flex:none; }
 
 .card{ background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
-.grid-jornadas{ display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; margin-top:18px; }
+.semana{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; margin-top:18px; align-items:start; }
+.semana.extra{ grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); }
+.dia-col{ display:flex; flex-direction:column; gap:12px; min-width:0; }
+.dia-hd{ font-family:var(--f-display); font-size:16px; font-weight:600; text-transform:capitalize;
+  padding:0 2px 6px; border-bottom:1px solid var(--line-strong); display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.dia-hd .hoy-tag{ font-family:var(--f-mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--brass); }
+.dia-hd.es-hoy{ border-bottom-color:var(--brass); }
+.semana-titulo{ font-family:var(--f-mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-muted); margin-top:26px; }
+@media (max-width:959px){ .semana{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:599px){ .semana{ grid-template-columns:minmax(0,1fr); } }
 .jornada{ overflow:hidden; display:flex; flex-direction:column; }
-.jornada-hd{ padding:14px 16px 13px 18px; border-bottom:1px solid var(--line); position:relative;
+.jornada-hd{ padding:11px 12px 10px 14px; border-bottom:1px solid var(--line); position:relative;
   display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
 .jornada-hd::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--stripe,var(--line-strong)); }
 .jornada-sede{ font-family:var(--f-mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase;
-  color:var(--ink-muted); display:flex; align-items:center; gap:7px; margin-bottom:5px; }
-.jornada-fecha{ font-family:var(--f-display); font-size:19px; font-weight:600; text-transform:capitalize; }
-.jornada-n{ font-family:var(--f-mono); font-size:12px; color:var(--ink-muted); white-space:nowrap;
+  color:var(--ink-muted); display:flex; align-items:center; gap:7px; min-width:0; }
+.jornada-n{ font-family:var(--f-mono); font-size:12px; line-height:1.3; color:var(--ink-muted); white-space:nowrap;
   font-variant-numeric:tabular-nums; padding-top:2px; }
 .jornada-bd{ padding:4px 0; }
-.slot{ padding:12px 16px 14px 18px; border-bottom:1px dashed var(--line); }
+.slot{ padding:10px 12px 12px 14px; border-bottom:1px dashed var(--line); }
 .slot:last-child{ border-bottom:none; }
 .slot-hd{ display:flex; align-items:baseline; gap:10px; margin-bottom:9px; }
 .slot-hora{ font-family:var(--f-mono); font-size:17.5px; font-weight:600; font-variant-numeric:tabular-nums; }
@@ -203,6 +211,7 @@ a.golink:hover{ color:var(--ink); }
 .mescal-dia.fuera .mescal-num{ color:var(--ink-faint); }
 .mescal-badge{ font-family:var(--f-mono); font-size:13px; font-weight:600; color:var(--ink);
   display:inline-flex; align-items:center; gap:5px; font-variant-numeric:tabular-nums; }
+.mescal-badge .swatch + .swatch{ margin-left:-2px; }
 .mescal-badge.cero{ color:var(--ink-faint); font-weight:400; }
 #tip{ position:fixed; z-index:60; pointer-events:none; opacity:0; transition:opacity .1s;
   background:var(--paper-raised); border:1px solid var(--line-strong); border-radius:var(--radius-sm);
@@ -255,7 +264,7 @@ a.golink:hover{ color:var(--ink); }
       <div>
         <p class="eyebrow">GoMedic · CRM de turnos</p>
         <h1>Dr. Omar Cano</h1>
-        <p class="sub">Oftalmología · Resistencia y Corrientes</p>
+        <p class="sub">Oftalmología · Resistencia, Corrientes y Barranqueras</p>
       </div>
       <div class="status" id="status" aria-live="polite"></div>
     </div>
@@ -295,6 +304,7 @@ a.golink:hover{ color:var(--ink); }
         <button type="button" class="chip" data-form-sede="Corrientes">Corrientes</button>
         <button type="button" class="chip" data-form-sede="Resistencia (Av. 9 de Julio)">Resistencia (Av. 9 de Julio)</button>
         <button type="button" class="chip" data-form-sede="Resistencia (Lavalle 188)">Resistencia (Lavalle 188)</button>
+        <button type="button" class="chip" data-form-sede="Barranqueras">Barranqueras</button>
       </div>
     </div>
     <div class="field">Estudio
@@ -351,9 +361,22 @@ a.golink:hover{ color:var(--ink); }
 
   var SEDES = {
     resistencia: { id: "resistencia", nombre: "Resistencia", dows: [2, 4], desde: 600, hasta: 690, horario: "martes y jueves, 10:30", cssvar: "--sede-res", cls: "res" },
-    corrientes:  { id: "corrientes",  nombre: "Corrientes",  dows: [5],    desde: 1020, hasta: 1200, horario: "viernes, 17:30 a 19:30", cssvar: "--sede-cor", cls: "cor" }
+    corrientes:  { id: "corrientes",  nombre: "Corrientes",  dows: [5],    desde: 1020, hasta: 1200, horario: "viernes, 17:30 a 19:30", cssvar: "--sede-cor", cls: "cor" },
+    // Barranqueras se carga SOLO a mano desde "+ Agregar paciente" (se
+    // identifica por event.location, ver SEDES_MANUALES). soloManual hace que
+    // sedeDe() la ignore: nunca se infiere por día/hora, así un evento suelto
+    // de lunes/miércoles sigue cayendo en Revisar. dows/horario son solo para
+    // mostrar los días de atención (agenda, mensual, métricas).
+    barranqueras: { id: "barranqueras", nombre: "Barranqueras", dows: [1, 3, 5], soloManual: true, horario: "lunes, miércoles y viernes, por la mañana", cssvar: "--sede-bar", cls: "bar" }
   };
-  var DIAS_CLINICA = [2, 4, 5]; // martes, jueves, viernes
+  var SEDES_ORDEN = ["resistencia", "corrientes", "barranqueras"];
+  var DIAS_CLINICA = [1, 2, 3, 4, 5]; // lunes a viernes
+
+  // Sedes que atienden un día de la semana (0=dom..6=sáb), en orden fijo.
+  // El viernes devuelve dos: Corrientes y Barranqueras.
+  function sedesDelDia(dow) {
+    return SEDES_ORDEN.filter(function (id) { return SEDES[id].dows.indexOf(dow) !== -1; });
+  }
 
   // Nombres que el consultorio usa como marcador de "todavía sin cargar".
   // No son un error: se muestran tal cual, en gris.
@@ -361,12 +384,13 @@ a.golink:hover{ color:var(--ink); }
 
   // Turnos cargados a mano desde el modal "+ Agregar paciente": n8n guarda la
   // sede elegida tal cual en el campo location del evento de Calendar (no en
-  // la description). Acá se mapea ese string exacto al id de SEDES existente
+  // la description). Son 4 strings fijos. Acá se mapea ese string exacto al id de SEDES existente
   // (para reusar color/filtro) y a una etiqueta más específica para mostrar.
   var SEDES_MANUALES = {
     "Corrientes": { sede: "corrientes", etiqueta: "Corrientes" },
     "Resistencia (Av. 9 de Julio)": { sede: "resistencia", etiqueta: "Resistencia · Av. 9 de Julio" },
-    "Resistencia (Lavalle 188)": { sede: "resistencia", etiqueta: "Resistencia · Lavalle 188" }
+    "Resistencia (Lavalle 188)": { sede: "resistencia", etiqueta: "Resistencia · Lavalle 188" },
+    "Barranqueras": { sede: "barranqueras", etiqueta: "Barranqueras" }
   };
   var ESTUDIOS_MANUALES = ["OCT", "Campimetría", "Consulta", "Topografía", "Fondo de Ojos"];
   var DURACION_TURNO_MANUAL_MIN = 10;
@@ -434,6 +458,7 @@ a.golink:hover{ color:var(--ink); }
   function sedeDe(dow, minutos) {
     for (var k in SEDES) {
       var s = SEDES[k];
+      if (s.soloManual) continue;
       if (s.dows.indexOf(dow) !== -1 && minutos >= s.desde && minutos <= s.hasta) return s.id;
     }
     return null;
@@ -513,7 +538,7 @@ a.golink:hover{ color:var(--ink); }
     t.hora = p.hora;
     t.sede = sedeDe(p.dow, p.minutos);
 
-    // Turno cargado a mano desde el CRM: ev.location trae uno de los tres
+    // Turno cargado a mano desde el CRM: ev.location trae uno de los cuatro
     // strings fijos elegidos en el modal. Si matchea, manda por sobre la
     // clasificación automática por día/horario, y no se marca "fuera de
     // horario" — un turno cargado a mano casi nunca cae en esas ventanas y
@@ -882,7 +907,8 @@ a.golink:hover{ color:var(--ink); }
     if (estado.vista === "lista") {
       html += '<div class="chips">' + chip("todas", "Todas", null) +
         chip("resistencia", "Resistencia", "resistencia") +
-        chip("corrientes", "Corrientes", "corrientes") + "</div>";
+        chip("corrientes", "Corrientes", "corrientes") +
+        chip("barranqueras", "Barranqueras", "barranqueras") + "</div>";
     }
     document.getElementById("toolbar").innerHTML = html;
   }
@@ -901,31 +927,25 @@ a.golink:hover{ color:var(--ink); }
 
     var aviso = turnos.length ? null : avisoFueraDeRango(rangoActual());
 
-    // Agrupar por (día, sede). Los días de atención se muestran siempre,
-    // aunque estén vacíos, para que se vea que no hay nadie agendado.
-    var grupos = new Map();
-    function clave(d, s) { return d + "|" + (s || "sin"); }
-    for (i = 0; i < dias.length; i++) {
-      var dw = dowDe(dias[i]);
-      if (DIAS_CLINICA.indexOf(dw) === -1) continue;
-      grupos.set(clave(dias[i], dw === 5 ? "corrientes" : "resistencia"),
-        { dia: dias[i], sede: dw === 5 ? "corrientes" : "resistencia", turnos: [] });
-    }
-    for (i = 0; i < turnos.length; i++) {
-      var t = turnos[i], k = clave(t.clave, t.sede);
-      if (!grupos.has(k)) grupos.set(k, { dia: t.clave, sede: t.sede, turnos: [] });
+    // Una columna por día (lun a vie siempre; sáb/dom solo si hay turnos) y
+    // dentro de cada columna una tarjeta por sede. Las sedes que atienden ese
+    // día se muestran siempre, aunque estén vacías, para que se vea que no hay
+    // nadie agendado. El viernes tiene dos (Corrientes y Barranqueras).
+    var porDia = new Map();
+    dias.forEach(function (d) {
+      var grupos = new Map();
+      sedesDelDia(dowDe(d)).forEach(function (sid) { grupos.set(sid, { sede: sid, turnos: [] }); });
+      porDia.set(d, grupos);
+    });
+    turnos.forEach(function (t) {
+      var grupos = porDia.get(t.clave), k = t.sede || "sin";
+      if (!grupos.has(k)) grupos.set(k, { sede: t.sede, turnos: [] });
       grupos.get(k).turnos.push(t);
-    }
-
-    var lista = Array.from(grupos.values()).sort(function (a, b) {
-      if (a.dia !== b.dia) return a.dia < b.dia ? -1 : 1;
-      return (a.sede ? 0 : 1) - (b.sede ? 0 : 1);
     });
 
-    if (!lista.length) return '<div class="card vacia">No hay días de atención en esta semana.</div>';
-
     var hoy = hoyClave();
-    var cards = '<div class="grid-jornadas">' + lista.map(function (g) {
+
+    function tarjeta(g) {
       var stripe = g.sede ? "var(" + SEDES[g.sede].cssvar + ")" : "var(--alert)";
       var n = g.turnos.length;
 
@@ -955,14 +975,32 @@ a.golink:hover{ color:var(--ink); }
           }).join("");
 
       return '<article class="card jornada" style="--stripe:' + stripe + '">' +
-        '<div class="jornada-hd"><div>' +
-        '<div class="jornada-sede">' + puntoSede(g.sede) + esc(nombreSede(g.sede)) + (g.dia === hoy ? " · hoy" : "") + "</div>" +
-        '<div class="jornada-fecha">' + esc(txtDiaLargo(g.dia)) + "</div></div>" +
+        '<div class="jornada-hd"><div class="jornada-sede">' + puntoSede(g.sede) + esc(nombreSede(g.sede)) + "</div>" +
         '<div class="jornada-n">' + n + "</div></div>" +
         '<div class="jornada-bd">' + cuerpo + "</div></article>";
-    }).join("") + "</div>";
+    }
 
-    return (aviso ? avisoHtml(aviso) : "") + cards;
+    function columna(d) {
+      var grupos = Array.from(porDia.get(d).values()).sort(function (a, b) {
+        var ia = a.sede ? SEDES_ORDEN.indexOf(a.sede) : 99, ib = b.sede ? SEDES_ORDEN.indexOf(b.sede) : 99;
+        return ia - ib;
+      });
+      return '<section class="dia-col"><h3 class="dia-hd' + (d === hoy ? " es-hoy" : "") + '"><span>' +
+        esc(txtDiaLargo(d)) + "</span>" + (d === hoy ? '<span class="hoy-tag">hoy</span>' : "") + "</h3>" +
+        grupos.map(tarjeta).join("") + "</section>";
+    }
+
+    var html = '<div class="semana">' + dias.slice(0, 5).map(columna).join("") + "</div>";
+
+    // Sábado y domingo no son días de atención: solo aparecen si alguien cargó
+    // un turno ahí, y caen como "Fuera de horario" (también en Revisar).
+    var finde = dias.slice(5).filter(function (d) { return turnos.some(function (t) { return t.clave === d; }); });
+    if (finde.length) {
+      html += '<div class="semana-titulo">Fuera de los días de atención</div>' +
+        '<div class="semana extra">' + finde.map(columna).join("") + "</div>";
+    }
+
+    return (aviso ? avisoHtml(aviso) : "") + html;
   }
 
   /* --- agenda: vista mensual --- */
@@ -981,10 +1019,13 @@ a.golink:hover{ color:var(--ink); }
     var turnosDelMes = turnosEntre(primerDia, ultimoDia);
     var aviso = turnosDelMes.length ? null : avisoFueraDeRango({ desde: primerDia, hasta: ultimoDia, tipo: "mes" });
 
+    // Conteo por día y por sede (un día puede tener más de una sede: el viernes).
     var porDia = new Map();
     turnosDelMes.forEach(function (t) {
-      if (!porDia.has(t.clave)) porDia.set(t.clave, 0);
-      porDia.set(t.clave, porDia.get(t.clave) + 1);
+      if (!porDia.has(t.clave)) porDia.set(t.clave, { n: 0, sedes: {} });
+      var d = porDia.get(t.clave), k = t.sede || "sin";
+      d.n++;
+      d.sedes[k] = (d.sedes[k] || 0) + 1;
     });
 
     var hoy = hoyClave();
@@ -998,15 +1039,29 @@ a.golink:hover{ color:var(--ink); }
       } else {
         var dw = dowDe(cur);
         var esAtencion = DIAS_CLINICA.indexOf(dw) !== -1;
-        var n = porDia.get(cur) || 0;
-        var sedeDia = dw === 5 ? "corrientes" : (esAtencion ? "resistencia" : null);
+        var dd = porDia.get(cur) || { n: 0, sedes: {} };
+        var n = dd.n;
         var clases = "mescal-dia" + (cur === hoy ? " hoy" : "");
         var badge = "";
         var tip = "Sin atención este día";
         if (esAtencion) {
-          badge = '<span class="mescal-badge' + (n === 0 ? " cero" : "") + '">' +
-            puntoSede(sedeDia) + n + "</span>";
-          tip = n + (n === 1 ? " turno" : " turnos") + " · " + SEDES[sedeDia].nombre;
+          // Sedes del día = las que atienden + cualquier otra que tenga turnos
+          // (un turno manual de otra sede, o "sin" = fuera de horario).
+          var esperadas = sedesDelDia(dw);
+          var ids = esperadas.slice();
+          SEDES_ORDEN.forEach(function (id) { if (dd.sedes[id] && ids.indexOf(id) === -1) ids.push(id); });
+          if (dd.sedes.sin) ids.push("sin");
+          var puntos = ids.filter(function (id) { return id !== "sin" && (esperadas.indexOf(id) !== -1 || dd.sedes[id]); })
+            .map(function (id) { return puntoSede(id); }).join("");
+          badge = '<span class="mescal-badge' + (n === 0 ? " cero" : "") + '">' + puntos + n + "</span>";
+          tip = n + (n === 1 ? " turno" : " turnos");
+          if (ids.length === 1) {
+            tip += " · " + nombreSede(ids[0] === "sin" ? null : ids[0]);
+          } else if (n === 0) {
+            tip += " · " + ids.map(function (id) { return nombreSede(id === "sin" ? null : id); }).join(" y ");
+          } else {
+            ids.forEach(function (id) { tip += " · " + (dd.sedes[id] || 0) + " " + nombreSede(id === "sin" ? null : id); });
+          }
         }
         celdas.push('<button class="' + clases + '" data-mes-dia="' + cur + '" data-tip="' + esc(tip) + '">' +
           '<span class="mescal-num">' + numDia + "</span>" + badge + "</button>");
@@ -1021,7 +1076,8 @@ a.golink:hover{ color:var(--ink); }
     var grilla = '<section class="card chartcard">' +
       '<div class="chart-hd"><span class="chart-title">Turnos por día</span>' +
       '<div class="legend"><span>' + puntoSede("resistencia") + "Resistencia</span>" +
-      "<span>" + puntoSede("corrientes") + "Corrientes</span></div></div>" +
+      "<span>" + puntoSede("corrientes") + "Corrientes</span>" +
+      "<span>" + puntoSede("barranqueras") + "Barranqueras</span></div></div>" +
       '<div class="mescal-dows">' + encabezados + "</div>" +
       '<div class="mescal">' + celdas.join("") + "</div>" +
       "</section>";
@@ -1107,7 +1163,7 @@ a.golink:hover{ color:var(--ink); }
   function vistaMetricas() {
     var r = rangoActual();
     var turnos = turnosEntre(r.desde, r.hasta);
-    var porSede = { resistencia: 0, corrientes: 0, sin: 0 };
+    var porSede = { resistencia: 0, corrientes: 0, barranqueras: 0, sin: 0 };
     var tels = new Set();
     turnos.forEach(function (t) {
       porSede[t.sede || "sin"]++;
@@ -1117,7 +1173,7 @@ a.golink:hover{ color:var(--ink); }
     // Semanas del mes, de lunes a domingo.
     var semanas = [], cur = lunesDe(r.desde), guard = 0;
     while (cur <= r.hasta && guard++ < 8) {
-      semanas.push({ desde: cur, hasta: masDias(cur, 6), res: 0, cor: 0, tot: 0 });
+      semanas.push({ desde: cur, hasta: masDias(cur, 6), res: 0, cor: 0, bar: 0, tot: 0 });
       cur = masDias(cur, 7);
     }
     turnos.forEach(function (t) {
@@ -1125,6 +1181,7 @@ a.golink:hover{ color:var(--ink); }
         if (t.clave >= semanas[i].desde && t.clave <= semanas[i].hasta) {
           if (t.sede === "resistencia") semanas[i].res++;
           else if (t.sede === "corrientes") semanas[i].cor++;
+          else if (t.sede === "barranqueras") semanas[i].bar++;
           semanas[i].tot++;
           return;
         }
@@ -1135,14 +1192,15 @@ a.golink:hover{ color:var(--ink); }
       tile("Turnos del mes", turnos.length, turnos.length === 0 ? "Sin actividad registrada" : "En " + txtMes(mesDe(estado.ancla))) +
       tile("Resistencia", porSede.resistencia, SEDES.resistencia.horario) +
       tile("Corrientes", porSede.corrientes, SEDES.corrientes.horario) +
+      tile("Barranqueras", porSede.barranqueras, SEDES.barranqueras.horario) +
       tile("Pacientes distintos", tels.size, "Contados por teléfono") +
       "</div>";
 
     var tabla = '<div class="tablewrap"><table><thead><tr>' +
-      "<th>Semana desde</th><th>Resistencia</th><th>Corrientes</th><th>Total</th>" +
+      "<th>Semana desde</th><th>Resistencia</th><th>Corrientes</th><th>Barranqueras</th><th>Total</th>" +
       "</tr></thead><tbody>" + semanas.map(function (s) {
         return "<tr><td>" + esc(txtDiaCorto(s.desde)) + '</td><td class="num">' + s.res +
-          '</td><td class="num">' + s.cor + '</td><td class="num">' + s.tot + "</td></tr>";
+          '</td><td class="num">' + s.cor + '</td><td class="num">' + s.bar + '</td><td class="num">' + s.tot + "</td></tr>";
       }).join("") + "</tbody></table></div>";
 
     return tiles + tabla;
